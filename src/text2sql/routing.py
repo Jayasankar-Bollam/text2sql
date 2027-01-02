@@ -9,9 +9,10 @@ def is_refused(x):
     return intent != "read" or guard.prompt_injection or guard.destructive_request
 
 
+
 branch = RunnableBranch(
     (is_refused, refused_reply),
-    (lambda x: bool(x["missing"].items), missing_reply),
     (lambda x: bool(vague_words(x)), clarify_reply),
+    (lambda x: bool(x["missing"].items), missing_reply),
     sql_chain,
 )
